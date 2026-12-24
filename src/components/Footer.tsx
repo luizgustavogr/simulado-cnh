@@ -1,9 +1,21 @@
+const REPORT_URL = `https://github.com/luizgustavogr/simulado-cnh/issues/new?${new URLSearchParams({
+  title: "Erro no conteúdo: ",
+  body: "Página ou texto da questão:\n\nO que está errado:\n\nFonte, se tiver (lei, resolução, página da apostila):\n",
+})}`;
+
 export function Footer() {
   return (
     <footer>
       <p className="muted small" style={{ marginTop: 40 }}>
-        Site independente, sem vínculo com o Detran ou a Senatran. Seu progresso fica salvo só neste
-        navegador.
+        Site independente, sem vínculo com o Detran ou a Senatran. O conteúdo pode ter erros ou ficar
+        desatualizado: na dúvida, vale a fonte oficial. Seu progresso fica salvo só neste navegador.
+      </p>
+      <p className="small">
+        <b>Encontrou um erro?</b>{" "}
+        <a href={REPORT_URL} target="_blank" rel="noreferrer">
+          Avise no GitHub
+        </a>{" "}
+        <span className="muted">(precisa de uma conta; a mensagem fica pública)</span>
       </p>
       <p className="muted small">
         Questões oficiais:{" "}

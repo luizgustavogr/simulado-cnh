@@ -6,8 +6,10 @@ export function Header({ route, daysLeft }: { route: Route; daysLeft: number | n
       <div className="wrap">
         <div className="sign">
           <div>
-            <h1>Prova teórica do Detran</h1>
-            <div style={{ marginTop: 6 }}>1.500 questões oficiais da Senatran + apostila nacional</div>
+            <h1>Simulado CNH</h1>
+            <div style={{ marginTop: 6 }}>
+              Site independente de estudo, sem vínculo com o Detran ou a Senatran
+            </div>
           </div>
           <div className="facts">
             <div>

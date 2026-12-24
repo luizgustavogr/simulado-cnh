@@ -50,11 +50,14 @@ React 19 and TypeScript, built with Vite.
 The code is under the [MIT licence](LICENSE). The content is not covered by it:
 
 - **Official questions**: [Banco Nacional de Questões 1.0](https://sp.sindautoescola.org.br/assets/files/detran/28108973169455ea3a391d.pdf)
-  (Senatran), extracted from the PDF by [Roundeprigous](https://github.com/Roundeprigous/simulado-cnh),
+  (Senatran), which [Contran Resolution 1.020/2025](https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf)
+  (art. 33, §6) makes available to the public. The text was extracted from the PDF by [Roundeprigous](https://github.com/Roundeprigous/simulado-cnh),
   [ricodealma](https://github.com/ricodealma/simula_cnh) and
-  [IsmarWolf](https://github.com/IsmarWolf/carteira-de-primeira).
+  [IsmarWolf](https://github.com/IsmarWolf/carteira-de-primeira). Those repositories declare no
+  licence; only the official text is used here, none of their code.
 - **Signs**: Wikimedia Commons (`Brasil_*.svg`), by DNIT and Denatran in the public domain and by
   Amateria1121 and Big guy 637, some under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/);
   five come from Senatran's workbook.
 
-This is an independent project, not affiliated with Detran or Senatran.
+This is an independent project, not affiliated with Detran or Senatran. Found a mistake in the
+content? [Open an issue](https://github.com/luizgustavogr/simulado-cnh/issues/new).

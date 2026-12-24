@@ -119,3 +119,11 @@ it("flips flashcards", async () => {
   await user.click(card);
   expect(within(card).getByText("3 / 4 / 5 / 7 pontos")).toHaveAttribute("aria-hidden", "false");
 });
+
+it("says it is independent and links to where mistakes are reported", () => {
+  render(<App />);
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Simulado CNH");
+  expect(screen.getByRole("banner")).toHaveTextContent("sem vínculo com o Detran");
+  const link = screen.getByRole("link", { name: "Avise no GitHub" });
+  expect(link).toHaveAttribute("href", expect.stringContaining("/simulado-cnh/issues/new?title="));
+});
