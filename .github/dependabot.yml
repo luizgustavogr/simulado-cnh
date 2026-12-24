@@ -1,0 +1,18 @@
+# Monthly update pull requests, grouped so they don't flood the repository: one PR for
+# minor and patch updates; majors come one by one, since those may need code changes.
+# Vulnerabilities are not left for the month: the Security workflow audits every week.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      npm:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      actions:
+        patterns: ["*"]
