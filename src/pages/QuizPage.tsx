@@ -25,7 +25,7 @@ export function QuizPage({ bank, progress, quiz, daysLeft }: Props) {
       )}
       <ProgressSummary bank={bank} progress={progress} daysLeft={daysLeft} />
       <QuizSetup bank={bank} quiz={quiz} />
-      <div className="card">
+      <div className="card" id="quiz">
         {bank.status === "loading" && <div className="q">Carregando as questões oficiais…</div>}
         {bank.status !== "loading" && !session && (
           <>

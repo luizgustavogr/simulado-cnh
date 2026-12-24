@@ -5,7 +5,8 @@ import { afterEach, beforeEach, vi } from "vitest";
 beforeEach(() => {
   localStorage.clear();
   window.location.hash = "";
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  // jsdom has no layout to scroll.
+  Element.prototype.scrollIntoView = vi.fn();
 });
 
 // Without Vitest globals, Testing Library can't register its own cleanup.
