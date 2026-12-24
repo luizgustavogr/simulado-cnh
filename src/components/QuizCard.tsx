@@ -3,11 +3,10 @@ import { LEVELS, TOPICS } from "../data/topics";
 import type { Bank } from "../hooks/useBank";
 import type { Quiz } from "../hooks/useQuiz";
 import { formatClock } from "../lib/dates";
+import { LETTERS } from "../lib/exams";
 import { isShortcut } from "../lib/keyboard";
 import { type Session, countRight, isRight } from "../lib/quiz";
 import { Figure, Note, WorkbookRef } from "./QuestionParts";
-
-const LETTERS = "ABCD";
 
 function Clock({ endsAt }: { endsAt: number }) {
   const [now, setNow] = useState(Date.now);

@@ -1,17 +1,14 @@
 import { TOPICS } from "../data/topics";
+import { signsOf } from "../lib/bank";
 import type { Question, SignMap } from "../lib/types";
 
-/** The signs a question mentions. A few official codes have no picture: the text describes them. */
 export function Figure({ question, signs }: { question: Question; signs: SignMap }) {
-  const found = (question.signs ?? [])
-    // The speed limit sign has a second version for the questions about 80 km/h.
-    .map((code) => (code === "R-19" && question.text.includes("80 km") ? "R-19:80" : code))
-    .filter((code) => signs[code]);
+  const found = signsOf(question, signs);
   if (!found.length) return null;
   return (
     <div className="fig">
-      {found.map((code) => (
-        <img key={code} src={signs[code].src} alt={`Placa ${code.split(":")[0]}`} />
+      {found.map(({ code, src }) => (
+        <img key={code} src={src} alt={`Placa ${code.split(":")[0]}`} />
       ))}
     </div>
   );

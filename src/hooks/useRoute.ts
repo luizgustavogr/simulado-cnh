@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 
 export const ROUTES = {
   simulado: "Simulado",
+  pdf: "Simulados em PDF",
   resumo: "Resumo",
   placas: "Placas",
   flashcards: "Flashcards",
