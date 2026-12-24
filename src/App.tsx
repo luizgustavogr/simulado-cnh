@@ -5,6 +5,7 @@ import { useProgress } from "./hooks/useProgress";
 import { useQuiz } from "./hooks/useQuiz";
 import { useRoute } from "./hooks/useRoute";
 import { daysUntil } from "./lib/dates";
+import { ExamsPage } from "./pages/ExamsPage";
 import { FlashcardsPage } from "./pages/FlashcardsPage";
 import { MistakesPage } from "./pages/MistakesPage";
 import { QuizPage } from "./pages/QuizPage";
@@ -26,6 +27,7 @@ export function App() {
           {route === "simulado" && (
             <QuizPage bank={bank} progress={progress} quiz={quiz} daysLeft={daysLeft} />
           )}
+          {route === "pdf" && <ExamsPage bank={bank} />}
           {route === "resumo" && <SummaryPage bank={bank} quiz={quiz} />}
           {route === "placas" && <SignsPage bank={bank} quiz={quiz} />}
           {route === "flashcards" && <FlashcardsPage />}

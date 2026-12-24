@@ -6,6 +6,8 @@ the national workbook.
 
 - **Mock exam**: 30 official questions in the bank's proportion, 60 minutes, 20 right answers to pass.
 - **Practice**: by topic or filter (not seen, hard, with signs), corrected at once, with the workbook page.
+- **PDF exams**: 50 fixed exams that cover the 1,500 official questions without repeating any, to view
+  or download with commented answers.
 - **Summary, signs and flashcards** for what has to be memorized.
 - **My mistakes**: missed questions are kept until you get them right.
 

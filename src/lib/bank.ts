@@ -44,6 +44,15 @@ export function parseSign(raw: RawSign): Sign {
   return { code: raw.c, name: raw.n, questionCount: raw.q, src };
 }
 
+/** The signs a question mentions. A few official codes have no picture: the text describes them. */
+export function signsOf(question: Question, signs: SignMap): Sign[] {
+  return (question.signs ?? [])
+    // The speed limit sign has a second version for the questions about 80 km/h.
+    .map((code) => (code === "R-19" && question.text.includes("80 km") ? "R-19:80" : code))
+    .filter((code) => signs[code])
+    .map((code) => signs[code]);
+}
+
 export const byId = (questions: Question[]): QuestionMap =>
   Object.fromEntries(questions.map((q) => [q.id, q]));
 
