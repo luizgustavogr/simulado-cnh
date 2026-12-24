@@ -1,3 +1,5 @@
+![Simulado CNH: the 1,500 official questions of Brazil's driving theory exam, free to practice](docs/images/cover.png)
+
 # Simulado CNH
 
 A free study site for the written exam of the Brazilian driver's licence (the interface is in
@@ -12,6 +14,14 @@ the national workbook.
 - **My mistakes**: missed questions are kept until you get them right.
 
 There is no server, account or tracking: progress stays in the browser's `localStorage`.
+
+## Screens
+
+| Mock exam | Signs |
+| --- | --- |
+| ![A question of the mock exam, with the timer and the progress bar](docs/images/exam.png) | ![Traffic signs grouped by type](docs/images/signs.png) |
+| **PDF exams** | **Flashcards** |
+| ![The list of 50 exams to view or download](docs/images/pdf.png) | ![A flashcard about licence points](docs/images/flashcards.png) |
 
 ## Running it
 
