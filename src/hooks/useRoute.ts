@@ -24,7 +24,13 @@ function read(): Route {
 /** Pages live in the hash, so any static host serves the site without rewrite rules. */
 export const useRoute = (): Route => useSyncExternalStore(subscribe, read);
 
+/** Opens the quiz page at the question itself, below the settings. */
 export function goToQuiz() {
+  // The question only exists once the page has changed.
+  window.addEventListener(
+    "hashchange",
+    () => requestAnimationFrame(() => document.getElementById("quiz")?.scrollIntoView()),
+    { once: true },
+  );
   window.location.hash = "#simulado";
-  window.scrollTo(0, 0);
 }

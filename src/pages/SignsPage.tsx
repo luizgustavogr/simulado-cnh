@@ -2,6 +2,7 @@ import { type ReactNode, useState } from "react";
 import type { Bank } from "../hooks/useBank";
 import type { Quiz } from "../hooks/useQuiz";
 import { goToQuiz } from "../hooks/useRoute";
+import { shuffle } from "../lib/shuffle";
 
 const GROUPS = [
   { title: "Regulamentação", prefix: "R" },
@@ -51,20 +52,29 @@ const INDICATION: { name: string; drawing: ReactNode }[] = [
 const HEADING = { gridColumn: "1 / -1", margin: "8px 0 0" };
 
 interface TileProps {
+  /** Practises the questions about this sign. */
+  onPractice: () => void;
   picture: ReactNode;
   testing: boolean;
   children: ReactNode;
 }
 
-function Tile({ picture, testing, children }: TileProps) {
+/** In test mode, a click reveals the name; otherwise it goes to the questions. */
+function Tile({ picture, testing, onPractice, children }: TileProps) {
   const [shown, setShown] = useState(false);
   const content = (
     <>
-      {picture}
+      {picture}{" "}
       <span className="n">{children}</span>
     </>
   );
-  if (!testing) return <div className="sg">{content}</div>;
+  if (!testing) {
+    return (
+      <button type="button" className="sg" title="Treinar questões desta placa" onClick={onPractice}>
+        {content}
+      </button>
+    );
+  }
   return (
     <button type="button" className={shown ? "sg show" : "sg"} onClick={() => setShown(!shown)}>
       {content}
@@ -76,14 +86,33 @@ export function SignsPage({ bank, quiz }: { bank: Bank; quiz: Quiz }) {
   const [testing, setTesting] = useState(false);
   const signs = Object.values(bank.signs).filter((s) => s.name);
 
+  /** A stray click on a sign must not throw away an exam already being answered. */
+  function practice(start: () => void) {
+    const { session } = quiz;
+    const answering =
+      session && !session.practice && !session.finished && session.answers.some((a) => a !== null);
+    if (answering && !window.confirm("Você tem uma prova em andamento. Sair dela para treinar esta placa?")) {
+      return;
+    }
+    start();
+    goToQuiz();
+  }
+
+  const practiceSign = (code: string) =>
+    practice(() =>
+      quiz.startWith(
+        shuffle(bank.official.filter((q) => q.signs?.includes(code)).map((q) => q.id)),
+      ),
+    );
+
   return (
     <section>
       <h2>Placas pela forma e pela cor</h2>
       <p className="muted">
         São as placas que aparecem com figura nas questões oficiais; o número mostra em quantas.
         Regulamentação manda (círculo branco com borda vermelha; só o Pare é octógono e o Dê a preferência
-        é triângulo). Advertência avisa (losango amarelo). Indicação orienta (verde, azul ou marrom). No
-        modo teste, toque na placa para revelar o nome. Atenção à p. 66 da apostila: as figuras de "curva
+        é triângulo). Advertência avisa (losango amarelo). Indicação orienta (verde, azul ou marrom).
+        Toque em uma placa para treinar as questões sobre ela; no modo teste, o toque revela o nome. Atenção à p. 66 da apostila: as figuras de "curva
         acentuada à esquerda" e "à direita" estão trocadas lá; aqui estão certas.
       </p>
       <div className="bar" style={{ margin: "10px 0 16px" }}>
@@ -118,6 +147,7 @@ export function SignsPage({ bank, quiz }: { bank: Bank; quiz: Quiz }) {
                 <Tile
                   key={s.code}
                   testing={testing}
+                  onPractice={() => practiceSign(s.code)}
                   picture={<img src={s.src} alt={`Placa ${s.code}`} loading="lazy" />}
                 >
                   {s.name}
@@ -132,6 +162,8 @@ export function SignsPage({ bank, quiz }: { bank: Bank; quiz: Quiz }) {
           <Tile
             key={name}
             testing={testing}
+            // No code links the drawings to questions: they open the whole topic.
+            onPractice={() => practice(() => quiz.startPractice({ topic: "plind", filter: "todas" }))}
             picture={
               <svg viewBox="0 0 100 100" aria-hidden="true">
                 {drawing}

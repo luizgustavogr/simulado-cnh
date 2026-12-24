@@ -20,7 +20,8 @@ export function QuizSetup({ bank, quiz }: { bank: Bank; quiz: Quiz }) {
           <button
             type="button"
             className="chip"
-            aria-pressed={quiz.mode === "exam"}
+            // Practising chosen questions (a sign, the mistakes) is neither mode.
+            aria-pressed={quiz.mode === "exam" && !quiz.session?.practice}
             disabled={loading}
             onClick={quiz.startExam}
           >

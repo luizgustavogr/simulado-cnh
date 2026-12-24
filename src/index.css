@@ -115,8 +115,8 @@ button:disabled{opacity:.5;cursor:default}
 .small{font-size:14px}
 footer a{color:inherit}
 button.sg{font-weight:400;border-width:1px;background:var(--panel);display:block}
-div.sg{cursor:default}
 .sg .n{display:block}
+#quiz{scroll-margin-top:12px}
 button.fc{display:block;width:100%;padding:0;border:0;background:none;border-radius:16px}
 /* Green and red as text: lighter at night, where the sign colours are too dark to read. */
 .pass,.rev b.ok{color:light-dark(#00653a,#5fc796)}
